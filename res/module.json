@@ -1,0 +1,15 @@
+{
+    "ModuleId": "c58512fd-17a3-4020-8a3f-32c417bd9034",
+    "LastUpdated": "2026-12-07T00:00:00Z",
+    "Version": "1.0.0",
+    "Downloads": 0,
+    "Ratings": 0,
+    "Rating": 0,
+    "AuthorName": "komp",
+    "ModuleName": "Galaxy XR Root Face Tracking",
+    "ModuleDescription": "Full face and per-eye tracking (gaze, pupil dilation, un-clamped jaw, tongue roll) from a rooted Samsung Galaxy XR running the 'Galaxy XR Face & Eye Tracking' KernelSU module. No ALVR, Steam Link or other streamer needed.",
+    "UsageInstructions": "Install the 'Galaxy XR Face & Eye Tracking' KernelSU module on the headset (gxr-root-ft releases). Keep headset and PC on the same network and allow inbound UDP 41463 in Windows Firewall. Remove the old 'ALVR Module' if installed: both use UDP 41463.",
+    "DownloadUrl": "https://github.com/compdoge/VRCFT-GalaxyXR-Root-FT/releases/download/v1.0.0/GalaxyXRRootFT-v1.0.0.zip",
+    "ModulePageUrl": "https://github.com/compdoge/VRCFT-GalaxyXR-Root-FT",
+    "DllFileName": "GalaxyXRRootFT.dll"
+}

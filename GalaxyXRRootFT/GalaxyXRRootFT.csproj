@@ -1,0 +1,39 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net7.0</TargetFramework>
+    <RootNamespace>GalaxyXRRootFT</RootNamespace>
+    <AssemblyName>GalaxyXRRootFT</AssemblyName>
+    <Version>1.0.0</Version>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <Platforms>AnyCPU;x64</Platforms>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <None Remove="Assets\galaxy-xr.png" />
+    <EmbeddedResource Include="Assets\galaxy-xr.png" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Compile against VRCFT's core, but do not ship it: VRCFaceTracking provides it at runtime. -->
+    <ProjectReference Include="..\VRCFaceTracking\VRCFaceTracking.Core\VRCFaceTracking.Core.csproj">
+      <Private>false</Private>
+      <ExcludeAssets>runtime</ExcludeAssets>
+    </ProjectReference>
+  </ItemGroup>
+
+  <Target Name="CopyModuleMetadata" AfterTargets="Build">
+    <Copy SourceFiles="$(MSBuildThisFileDirectory)..\res\module.json" DestinationFolder="$(TargetDir)" />
+  </Target>
+
+  <!-- Opt-in local install for development: dotnet build -c Release -p:InstallVRCFTModule=true -->
+  <Target Name="InstallModule" AfterTargets="CopyModuleMetadata" Condition="'$(InstallVRCFTModule)' == 'true'">
+    <PropertyGroup>
+      <ModuleInstallDir>$(APPDATA)\VRCFaceTracking\CustomLibs\c58512fd-17a3-4020-8a3f-32c417bd9034</ModuleInstallDir>
+    </PropertyGroup>
+    <MakeDir Directories="$(ModuleInstallDir)" />
+    <Copy SourceFiles="$(TargetPath);$(TargetDir)module.json" DestinationFolder="$(ModuleInstallDir)" />
+  </Target>
+
+</Project>
